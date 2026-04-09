@@ -1,0 +1,61 @@
+[project]
+name = "guardrails-veroq"
+version = "0.1.0"
+description = "VeroQ fact-check validator for Guardrails AI — verifies LLM output against real-world evidence"
+authors = [
+    {name = "VeroQ", email = "hello@veroq.ai"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = [
+    "guardrails",
+    "llm",
+    "fact-check",
+    "verification",
+    "hallucination",
+    "ai-safety",
+    "veroq",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Engineering :: Quality Assurance",
+]
+dependencies = [
+    "veroq>=2.2.0",
+    "guardrails-ai>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://veroq.ai"
+Documentation = "https://veroq.ai/docs"
+Repository = "https://github.com/veroq-ai/guardrails-veroq"
+Issues = "https://github.com/veroq-ai/guardrails-veroq/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["guardrails_veroq*"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-rP"
+testpaths = ["tests"]
